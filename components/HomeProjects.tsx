@@ -9,32 +9,37 @@ const projects = [
   {
     title: "Qazi Cola",
     category: "Brand & E-Commerce Platform",
-    description: "Official global portal for Qazi Cola, a purpose-driven Palestinian legacy beverage. Engineered with Next.js, sub-second Core Web Vitals, dynamic branding showcases, and 100% relief mission support.",
+    description: "A brand and e-commerce website for Qazi Cola, built to present the product, brand story, and shopping experience across screen sizes.",
     image: "/project-qazicola.webp",
+    link: "https://qazicola.com",
   },
   {
     title: "Instant Growth Agency",
     category: "Digital Agency Portal",
-    description: "High-velocity creative engineering & digital agency portal featuring sub-second Core Web Vitals, dynamic liquid grid canvas, and motion graphics.",
+    description: "A website for Instant Growth Digital Agency, designed to introduce its services and guide prospective clients to get in touch.",
     image: "/project-instantgrowth.webp",
+    link: "https://instantgrowthdigitalagency.com",
   },
   {
     title: "InstantFlow SAAS",
     category: "DevOps & WhatsApp Engine",
-    description: "Automated WhatsApp API & CRM Workflow Engine with Node.js gatekeeper, Ruby on Rails backend, Baileys integration, and multimedia processing.",
+    description: "A WhatsApp automation and CRM platform built around Node.js, Ruby on Rails, Baileys, and Docker, connecting messaging workflows with business operations.",
     image: "/project-instantflow.webp",
+    link: "https://instantflow.online",
   },
   {
     title: "MJ Group of Companies",
     category: "Real Estate Corporate Site",
-    description: "A professional corporate portal developed for MJ Group of Companies featuring responsive design, lead generation, and interactive listing displays.",
+    description: "A corporate website for MJ Group of Companies, with responsive company information, property listings, and enquiry paths.",
     image: "/project-mjmarketing.webp",
+    link: "https://mjmarketingofficial.com",
   },
   {
     title: "Markhor Energy Drink",
     category: "3D Branding Showcase",
-    description: "High-performance 3D branding showcase & landing page for Markhor Energy Drink with Next.js, Framer Motion, and WebGL elements.",
+    description: "A product landing page for Markhor Energy Drink, using 3D visuals and motion to present the brand and product.",
     image: "/project-markhor-energy.webp",
+    link: "https://markhurenergydrink.vercel.app/",
   },
 ];
 
@@ -50,8 +55,7 @@ export function HomeProjects() {
         whileInView={{ opacity: 1, y: 0, scale: 1 }}
         viewport={{ once: true, margin: "-40px" }}
         transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
-        className="text-center group/header cursor-pointer"
-        onClick={() => router.push('/projects')}
+        className="text-center group/header"
       >
         <h2 className="text-5xl md:text-7xl font-black tracking-tight text-black dark:text-white group-hover/header:text-[#16a34a] dark:group-hover/header:text-[#22c55e] transition-colors duration-300">
           Projects
@@ -62,10 +66,12 @@ export function HomeProjects() {
 
       {/* Projects Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-20">
-        {projects.map((item, idx) => (
-          <motion.div
+        {projects.slice(0, 3).map((item, idx) => (
+          <motion.a
             key={item.title}
-            onClick={() => router.push('/projects')}
+            href={item.link}
+            target="_blank"
+            rel="noopener noreferrer"
             initial={{ opacity: 0, y: 95, scale: 0.82, rotateX: 10 }}
             whileInView={{ opacity: 1, y: 0, scale: 1, rotateX: 0 }}
             viewport={{ once: true, margin: "-40px" }}
@@ -86,7 +92,7 @@ export function HomeProjects() {
               <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               
               {/* Category Badge */}
-              <div className="absolute top-3 left-3 px-3.5 py-1 rounded-full bg-zinc-950/85 border border-[#22c55e]/60 text-black dark:text-white group-hover:text-[#22c55e] group-hover:border-[#22c55e] text-xs font-extrabold backdrop-blur-md shadow-md group-hover:scale-110 group-hover:shadow-[0_0_20px_rgba(34,197,94,0.8)] transition-all duration-300">
+              <div className="absolute top-3 left-3 px-3.5 py-1 rounded-full bg-zinc-950/90 border border-[#22c55e]/60 text-white group-hover:text-[#22c55e] group-hover:border-[#22c55e] text-xs font-extrabold backdrop-blur-md shadow-md group-hover:scale-110 group-hover:shadow-[0_0_20px_rgba(34,197,94,0.8)] transition-all duration-300">
                 {item.category}
               </div>
             </div>
@@ -100,8 +106,8 @@ export function HomeProjects() {
                 <p className="text-xs text-neutral-600 dark:text-neutral-400 mt-2 mb-3 line-clamp-3 leading-relaxed group-hover:text-neutral-900 dark:group-hover:text-neutral-300 transition-colors duration-300">
                   {item.description}
                 </p>
-                <p className="text-xs md:text-sm text-neutral-500 dark:text-neutral-400 font-bold group-hover:translate-x-2 group-hover:text-[#16a34a] dark:group-hover:text-[#22c55e] transition-all duration-300">
-                  Explore Full Case Study →
+                <p className="text-xs md:text-sm text-neutral-600 dark:text-neutral-400 font-bold group-hover:translate-x-2 group-hover:text-[#16a34a] dark:group-hover:text-[#22c55e] transition-all duration-300">
+                  Visit Live Project →
                 </p>
               </div>
 
@@ -112,7 +118,7 @@ export function HomeProjects() {
                 <ArrowUpRight className="w-6 h-6 font-black" />
               </div>
             </div>
-          </motion.div>
+          </motion.a>
         ))}
       </div>
 

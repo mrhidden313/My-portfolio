@@ -16,19 +16,19 @@ const services = [
   {
     icon: <Globe className="w-6 h-6" />,
     title: "Website & Mobile Apps",
-    desc: "Next.js, React Native & High-Concurrency Systems with sub-second load times and Core Web Vitals optimization.",
+    desc: "Responsive websites and apps designed around the needs of your business.",
     color: "#22c55e",
   },
   {
     icon: <Cpu className="w-6 h-6" />,
     title: "Digital Marketing & SEO",
-    desc: "Organic search dominance, conversion funnel engineering, and data-driven client acquisition.",
+    desc: "Search-friendly site structure, useful content, and clear paths for prospective customers.",
     color: "#3b82f6",
   },
   {
     icon: <Layers className="w-6 h-6" />,
-    title: "Graphic Design & 4K Video",
-    desc: "High-status corporate visual identity, motion graphics, and high-converting video storytelling.",
+    title: "Graphic Design & Video",
+    desc: "Brand identity, motion graphics, and video content for digital platforms.",
     color: "#f59e0b",
   },
   {
@@ -40,10 +40,10 @@ const services = [
 ];
 
 const stats = [
-  { value: "3+", label: "Years Building" },
-  { value: "20+", label: "Projects Shipped" },
-  { value: "10+", label: "Happy Clients" },
-  { value: "100%", label: "Ownership Per Project" },
+  { value: "Web", label: "Responsive websites" },
+  { value: "Apps", label: "Web applications" },
+  { value: "APIs", label: "Backend integrations" },
+  { value: "UI/UX", label: "Interface design" },
 ];
 
 export default function AboutPage() {
@@ -151,10 +151,10 @@ export default function AboutPage() {
                 <span className="text-[#16a34a] dark:text-[#22c55e]">refined by execution.</span>
               </h2>
               <p className="text-neutral-700 dark:text-neutral-300 text-base md:text-lg font-normal leading-relaxed mb-4">
-                Started coding out of pure curiosity — breaking things apart to understand how they worked. Over 3+ years, that curiosity became a discipline: building production-grade full-stack applications that handle real users, real data, and real business logic.
+                Started coding out of curiosity — breaking things apart to understand how they worked. That curiosity became a discipline: designing and building full-stack applications that support real business needs.
               </p>
               <p className="text-neutral-700 dark:text-neutral-300 text-base md:text-lg font-normal leading-relaxed">
-                The stack doesn&apos;t matter as much as the outcome. Whether it&apos;s a React frontend that feels instant or a Node.js API that handles thousands of requests — the goal is always the same: <span className="text-black dark:text-white font-bold">software that actually works.</span>
+                The stack matters less than the outcome. Whether it&apos;s a React frontend or a Node.js API, the goal is the same: <span className="text-black dark:text-white font-bold">software that works for the people using it.</span>
               </p>
             </div>
             <div className="flex flex-col gap-4">

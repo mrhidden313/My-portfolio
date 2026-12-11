@@ -125,9 +125,9 @@ export default function FinalPortfolioPage() {
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.8, delay: 0.1, type: "spring", bounce: 0.4 }}
               >
-                <h1 className="text-[2.5rem] sm:text-[4.5rem] md:text-[7rem] lg:text-[7.8rem] font-black tracking-tighter leading-[0.85] mb-6 font-sans">
-                  <span className="text-[#22c55e] drop-shadow-[0_0_20px_rgba(34,197,94,0.4)]">DEV</span>
-                  <span className="text-black dark:text-white">ELOPER</span>
+                <h1 className="text-[2.5rem] sm:text-[4.5rem] md:text-[7rem] lg:text-[7.8rem] font-black tracking-tighter leading-[0.85] mb-4 font-sans">
+                  <span className="text-black dark:text-white">Farman</span><br />
+                  <span className="text-[#22c55e] drop-shadow-[0_0_20px_rgba(34,197,94,0.4)]">Khan.</span>
                 </h1>
               </motion.div>
 
@@ -140,8 +140,7 @@ export default function FinalPortfolioPage() {
               >
                 <span className="text-[#22c55e] font-mono text-2xl md:text-3xl font-bold mt-1">{'</>'}</span>
                 <h2 className="text-xl md:text-2xl lg:text-3xl text-black dark:text-white font-medium leading-[1.3] tracking-wide">
-                  I <span className="text-[#22c55e] font-bold">BUILD</span> SOLUTIONS,<br />
-                  NOT JUST WEBSITES.
+                  FULL-STACK <span className="text-[#22c55e] font-bold">DEVELOPER</span>
                 </h2>
               </motion.div>
 
@@ -152,8 +151,7 @@ export default function FinalPortfolioPage() {
                 transition={{ duration: 0.8, delay: 0.3, type: "spring", bounce: 0.4 }}
                 className="text-neutral-600 dark:text-neutral-400 text-base md:text-xl font-light leading-relaxed mb-8 tracking-wide max-w-xl"
               >
-                Clean Code. Smart Logic. Scalable Systems.<br />
-                That's my <span className="text-[#22c55e] font-medium">Standard</span>.
+                I work with businesses to build websites, web apps, and software that fit their needs.
               </motion.p>
 
               {/* Section: TECH STACK */}
@@ -276,8 +274,8 @@ export default function FinalPortfolioPage() {
                     <Rocket className="w-4 h-4 sm:w-5 sm:h-5" />
                   </div>
                   <div>
-                    <span className="block text-[9px] sm:text-[10px] font-bold text-neutral-500 dark:text-neutral-400 uppercase tracking-widest">Total Projects</span>
-                    <span className="block text-[11px] sm:text-sm font-black text-black dark:text-white">20+ Completed</span>
+                    <span className="block text-[9px] sm:text-[10px] font-bold text-neutral-600 dark:text-neutral-400 uppercase tracking-widest">Portfolio</span>
+                    <span className="block text-[11px] sm:text-sm font-black text-black dark:text-white">Selected Work</span>
                   </div>
                 </motion.div>
 
@@ -291,8 +289,8 @@ export default function FinalPortfolioPage() {
                     <Award className="w-4 h-4 sm:w-5 sm:h-5" />
                   </div>
                   <div>
-                    <span className="block text-[9px] sm:text-[10px] font-bold text-neutral-500 dark:text-neutral-400 uppercase tracking-widest">Certified</span>
-                    <span className="block text-[11px] sm:text-sm font-black text-black dark:text-white">Full-Stack Dev</span>
+                    <span className="block text-[9px] sm:text-[10px] font-bold text-neutral-600 dark:text-neutral-400 uppercase tracking-widest">Specialty</span>
+                    <span className="block text-[11px] sm:text-sm font-black text-black dark:text-white">Web Development</span>
                   </div>
                 </motion.div>
 
@@ -340,10 +338,10 @@ export default function FinalPortfolioPage() {
           <div className="w-full px-3 md:px-8 max-w-[1550px] mx-auto flex flex-col items-center">
             <div className="w-full text-center mb-16">
               <h2 className="text-3xl md:text-5xl font-black tracking-tight text-black dark:text-white mb-4">
-                SAAS <span className="text-[#22c55e]">ARCHITECTURE</span>
+                INTERACTIVE <span className="text-[#22c55e]">SYSTEMS</span>
               </h2>
               <p className="text-gray-400 text-lg md:text-xl max-w-2xl mx-auto font-light">
-                Building intelligent, cloud-native applications backed by modern frameworks and robust API design.
+                A visual experiment in motion, paired with a few ideas that shape how I build useful digital products.
               </p>
             </div>
             <SplineSceneBasic />

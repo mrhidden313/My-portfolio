@@ -6,8 +6,8 @@ import { CustomCursor } from "@/components/CustomCursor";
 import { GlobalBackground } from "@/components/GlobalBackground";
 
 export const metadata: Metadata = {
-  title: "FKTECH - Interactive 3D Portfolio",
-  description: "Bring your UI to life with beautiful 3D scenes and dynamic interactions.",
+  title: "Farman Khan | Full-Stack Developer",
+  description: "Portfolio of Farman Khan, a full-stack developer building websites and web applications for businesses.",
 };
 
 export default function RootLayout({

@@ -84,7 +84,7 @@ export function Navbar() {
               width={80}
               height={28}
               priority
-              className="h-6 w-auto object-contain"
+              className="h-7 w-7 rounded-full border border-[#22c55e]/40 bg-black object-cover"
             />
             <span className="font-black text-xs tracking-wider text-black dark:text-white">
               FKTECH
@@ -148,7 +148,7 @@ export function Navbar() {
                       width={120}
                       height={40}
                       priority
-                      className="h-8 w-auto object-contain transition-transform duration-300 group-hover:scale-110"
+                      className="h-8 w-8 rounded-full border border-[#22c55e]/40 bg-black object-cover transition-transform duration-300 group-hover:scale-110"
                     />
                     <span className="font-black text-base tracking-wider text-black dark:text-white group-hover:text-[#16a34a] dark:group-hover:text-[#22c55e] transition-colors">
                       FKTECH
@@ -256,7 +256,7 @@ export function Navbar() {
                     href="/"
                     className="flex items-center gap-2 px-3 py-1.5 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer"
                   >
-                    <Image src="/logo.webp" alt="FKTECH Logo" width={100} height={30} className="h-6 w-auto object-contain" />
+                    <Image src="/logo.webp" alt="FKTECH Logo" width={30} height={30} className="h-6 w-6 rounded-full border border-[#22c55e]/40 bg-black object-cover" />
                     <span className="font-black text-sm tracking-wider text-black dark:text-white">
                       FKTECH
                     </span>
@@ -361,7 +361,7 @@ export function Navbar() {
                       width={80}
                       height={28}
                       priority
-                      className="h-6 w-auto object-contain"
+                      className="h-7 w-7 rounded-full border border-[#22c55e]/40 bg-black object-cover"
                     />
                     <span className="font-black text-sm tracking-wider text-black dark:text-white">
                       FKTECH

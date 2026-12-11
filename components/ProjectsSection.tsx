@@ -8,7 +8,7 @@ const projects = [
   {
     title: "Qazi Cola",
     category: "E-Commerce & Purpose Brand Portal",
-    description: "Official global brand presence and e-commerce portal for Qazi Cola — a Palestinian legacy beverage with 100% of profits dedicated to humanitarian relief. Built with Next.js, sub-second load times, dynamic motion graphics, and mobile-first responsive architecture.",
+    description: "A brand and e-commerce website for Qazi Cola, built to present the product, brand story, and shopping experience across screen sizes.",
     image: "/project-qazicola.webp",
     link: "https://qazicola.com",
     langIcons: [
@@ -21,7 +21,7 @@ const projects = [
   {
     title: "Instant Growth Agency",
     category: "Digital Agency & Engineering Portal",
-    description: "High-velocity creative engineering & digital agency portal. Features sub-second Core Web Vitals performance, interactive dynamic liquid grid canvas, smooth motion transitions, and comprehensive service capabilities.",
+    description: "A website for Instant Growth Digital Agency, designed to introduce its services and guide prospective clients to get in touch.",
     image: "/project-instantgrowth.webp",
     link: "https://instantgrowthdigitalagency.com",
     langIcons: [
@@ -34,7 +34,7 @@ const projects = [
   {
     title: "MJ Group of Companies",
     category: "Real Estate Corporate Portal",
-    description: "A premium, high-trust corporate portal for MJ Group of Companies. Built with modern dynamic UI, interactive property listing showcases, lead generation integration, and responsive glassmorphism UI.",
+    description: "A corporate website for MJ Group of Companies, with responsive company information, property listings, and enquiry paths.",
     image: "/project-mjmarketing.webp",
     link: "https://mjmarketingofficial.com",
     langIcons: [
@@ -46,7 +46,7 @@ const projects = [
   {
     title: "InstantFlow SAAS",
     category: "DevOps & WhatsApp Automation",
-    description: "Automated WhatsApp API & CRM Workflow Engine. Features a hybrid architecture with Node.js gatekeeper, Ruby on Rails backend, Baileys integration, multimedia handling (FFmpeg), and instant webhook triggers.",
+    description: "A WhatsApp automation and CRM platform built around Node.js, Ruby on Rails, Baileys, and Docker, connecting messaging workflows with business operations.",
     image: "/project-instantflow.webp",
     link: "https://instantflow.online",
     langIcons: [
@@ -59,7 +59,7 @@ const projects = [
   {
     title: "Markhor Energy Drink",
     category: "3D Branding & Landing Page",
-    description: "High-performance 3D branding showcase & landing page for Markhor Energy Drink. Built with Next.js, Tailwind CSS, Framer Motion dynamic animations, and interactive product presentation.",
+    description: "A product landing page for Markhor Energy Drink, using 3D visuals and motion to present the brand and product.",
     image: "/project-markhor-energy.webp",
     link: "https://markhurenergydrink.vercel.app/",
     langIcons: [
@@ -89,7 +89,7 @@ export function ProjectsSection() {
             <span className="text-[#22c55e]">Works</span>
           </h2>
           <p className="mt-4 text-neutral-500 dark:text-neutral-400 text-sm md:text-base max-w-md font-medium tracking-wide">
-            A curated collection of enterprise tools, digital platforms, and system architectures I've engineered.
+            A selection of websites and digital projects, with a short overview and a link to each live site.
           </p>
         </div>
       </motion.div>
@@ -121,7 +121,7 @@ export function ProjectsSection() {
               <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent opacity-70 group-hover:opacity-90 transition-opacity duration-700" />
               
               {/* Category Badge */}
-              <div className="absolute top-4 left-4 sm:top-5 sm:left-5 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full bg-black/60 backdrop-blur-md border border-[#22c55e]/40 text-black dark:text-white text-[10px] sm:text-xs font-bold tracking-widest uppercase shadow-xl group-hover:border-[#22c55e] transition-colors duration-500">
+              <div className="absolute top-4 left-4 sm:top-5 sm:left-5 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full bg-black/75 backdrop-blur-md border border-[#22c55e]/40 text-white text-[10px] sm:text-xs font-bold tracking-widest uppercase shadow-xl group-hover:border-[#22c55e] transition-colors duration-500">
                 {item.category}
               </div>
             </div>

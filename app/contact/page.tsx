@@ -63,7 +63,7 @@ export default function ContactPage() {
               Get in <span className="text-[#22c55e] drop-shadow-[0_0_25px_rgba(34,197,94,0.4)]">Touch.</span>
             </h1>
             
-            <p className="text-neutral-400 text-base sm:text-lg font-light leading-relaxed">
+            <p className="text-neutral-600 dark:text-neutral-400 text-base sm:text-lg font-light leading-relaxed">
               Have a project in mind, need a full-stack developer, or just want to chat about tech? Drop a message below or connect directly for a 1:1 architecture call.
             </p>
           </motion.div>
@@ -81,13 +81,10 @@ export default function ContactPage() {
             {[
               { icon: <Mail className="w-5 h-5 sm:w-6 sm:h-6" />, title: "Email", info: "farmanwrites10@gmail.com", link: "mailto:farmanwrites10@gmail.com" },
               { icon: <Phone className="w-5 h-5 sm:w-6 sm:h-6" />, title: "WhatsApp", info: "+92 329 9736086", link: "https://wa.me/923299736086" },
-              { icon: <MapPin className="w-5 h-5 sm:w-6 sm:h-6" />, title: "Location", info: "Remote / Global", link: "#" },
-            ].map((item, i) => (
-              <a 
-                key={i} 
-                href={item.link}
-                className="group flex items-center gap-4 sm:gap-6 p-4 sm:p-6 rounded-2xl bg-white/[0.02] border border-neutral-200 dark:border-white/10 hover:border-[#22c55e]/30 hover:bg-[#22c55e]/5 transition-all duration-300"
-              >
+              { icon: <MapPin className="w-5 h-5 sm:w-6 sm:h-6" />, title: "Location", info: "Remote / Global", link: null },
+            ].map((item, i) => {
+              const content = (
+                <>
                 <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#22c55e]/10 flex items-center justify-center text-[#22c55e] group-hover:scale-110 group-hover:bg-[#22c55e] group-hover:text-black transition-all duration-300 shadow-[0_0_15px_rgba(34,197,94,0.1)] shrink-0">
                   {item.icon}
                 </div>
@@ -95,8 +92,18 @@ export default function ContactPage() {
                   <h3 className="text-xs sm:text-sm font-bold text-neutral-500 uppercase tracking-wider mb-0.5 sm:mb-1">{item.title}</h3>
                   <p className="text-sm sm:text-lg font-medium text-black dark:text-white group-hover:text-[#22c55e] transition-colors truncate sm:whitespace-normal">{item.info}</p>
                 </div>
-              </a>
-            ))}
+                </>
+              );
+              const className = "group flex items-center gap-4 sm:gap-6 p-4 sm:p-6 rounded-2xl bg-white/[0.02] border border-neutral-200 dark:border-white/10 transition-all duration-300";
+
+              return item.link ? (
+                <a key={i} href={item.link} className={`${className} hover:border-[#22c55e]/30 hover:bg-[#22c55e]/5`}>
+                  {content}
+                </a>
+              ) : (
+                <div key={i} className={className}>{content}</div>
+              );
+            })}
 
             {/* ── CV / RESUME DOWNLOAD CARD ── */}
             <a 
@@ -114,7 +121,7 @@ export default function ContactPage() {
                   <span className="text-[9px] px-1.5 py-0.5 rounded bg-[#22c55e]/20 text-[#22c55e] font-mono font-bold">PDF</span>
                 </div>
                 <h4 className="text-sm sm:text-base font-black text-black dark:text-white group-hover:text-[#22c55e] transition-colors">Download Resume / CV</h4>
-                <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">Verified technical capabilities & client metrics</p>
+                <p className="text-xs text-neutral-600 dark:text-neutral-400 mt-0.5">Resume and experience details in PDF</p>
               </div>
               <ArrowRight className="w-5 h-5 text-[#22c55e] group-hover:translate-x-1.5 transition-transform" />
             </a>
@@ -128,7 +135,7 @@ export default function ContactPage() {
                 <Send className="w-20 h-20 sm:w-24 sm:h-24 rotate-12" />
               </motion.div>
               <h3 className="text-lg sm:text-xl font-bold text-black dark:text-white mb-2 relative z-10 group-hover:text-[#22c55e] transition-colors">Freelance Status</h3>
-              <p className="text-neutral-400 font-light relative z-10 mb-5 text-sm sm:text-base">Currently accepting new projects, architecture retainers, and remote opportunities.</p>
+              <p className="text-neutral-600 dark:text-neutral-400 font-light relative z-10 mb-5 text-sm sm:text-base">Available to discuss websites, web apps, and automation projects.</p>
               <Link href="/#projects" className="inline-flex items-center gap-2 text-[#22c55e] font-bold text-xs sm:text-sm uppercase tracking-wider hover:gap-4 transition-all relative z-10">
                 View My Projects <ArrowRight className="w-4 h-4" />
               </Link>
@@ -151,13 +158,13 @@ export default function ContactPage() {
                 <div className="flex-1">
                   <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#22c55e]/15 border border-[#22c55e]/30 text-[#22c55e] text-xs font-bold uppercase tracking-widest mb-3">
                     <span className="w-2 h-2 rounded-full bg-[#22c55e] animate-ping" />
-                    Instant 1:1 Discovery Call
+                    Project Discussion on WhatsApp
                   </div>
                   <h3 className="text-xl sm:text-2xl font-black text-white tracking-tight">
-                    Direct Call With Farman Khan
+                    Message Farman Khan on WhatsApp
                   </h3>
-                  <p className="text-neutral-400 text-xs sm:text-sm mt-1.5 leading-relaxed max-w-md">
-                    Prefer to talk directly instead of waiting for email? Connect on WhatsApp for a quick 15-minute system architecture & project scope call.
+                  <p className="text-neutral-300 text-xs sm:text-sm mt-1.5 leading-relaxed max-w-md">
+                    Send a WhatsApp message to discuss your project, website, or web app.
                   </p>
                   <div className="mt-4 flex items-center gap-2.5 text-white font-mono text-sm sm:text-base font-bold">
                     <div className="w-8 h-8 rounded-lg bg-[#22c55e]/20 flex items-center justify-center text-[#22c55e]">
@@ -174,7 +181,7 @@ export default function ContactPage() {
                   className="inline-flex items-center justify-center gap-3 px-6 py-4 rounded-2xl bg-[#22c55e] hover:bg-[#16a34a] text-black font-black text-sm uppercase tracking-wider transition-all duration-300 shadow-[0_0_30px_rgba(34,197,94,0.5)] hover:scale-105 shrink-0"
                 >
                   <PhoneCall className="w-5 h-5 fill-black" />
-                  <span>Book 1:1 Call</span>
+                  <span>Message on WhatsApp</span>
                   <ArrowRight className="w-4 h-4" />
                 </a>
               </div>
