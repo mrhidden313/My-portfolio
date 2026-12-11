@@ -1,8 +1,8 @@
 "use client";
 
 import * as React from "react";
-import { motion } from "framer-motion";
-import { ArrowUpRight, Code2, ExternalLink } from "lucide-react";
+import { motion, useScroll, useSpring, useTransform } from "framer-motion";
+import { ExternalLink } from "lucide-react";
 
 const projects = [
   {
@@ -71,9 +71,226 @@ const projects = [
   }
 ];
 
-export function ProjectsSection() {
+type Project = (typeof projects)[number];
+
+function ProjectCard({ item, index }: { item: Project; index: number }) {
+  const cardRef = React.useRef<HTMLDivElement>(null);
+  const stickyTop = 92 + index * 16;
+  const { scrollYProgress } = useScroll({
+    target: cardRef,
+    offset: ["start end", `start ${stickyTop + 48}px`],
+  });
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 58,
+    damping: 24,
+    mass: 0.8,
+  });
+  const y = useTransform(smoothProgress, [0, 1], [150, 0]);
+
   return (
-    <section id="projects" className="w-full py-24 px-4 md:px-10 max-w-[1450px] mx-auto overflow-hidden">
+    <div
+      ref={cardRef}
+      data-project-card
+      style={{ top: stickyTop, zIndex: index + 1 }}
+      className="group sticky relative"
+    >
+      <motion.div
+        style={{ y }}
+        className="flex flex-col bg-white/5 dark:bg-zinc-900/40 backdrop-blur-xl border border-neutral-200 dark:border-white/10 rounded-3xl overflow-hidden transition-[border-color,box-shadow] duration-500 hover:border-[#22c55e]/60 dark:hover:border-[#22c55e]/60 hover:shadow-[0_0_50px_rgba(34,197,94,0.15)] dark:hover:shadow-[0_0_80px_rgba(34,197,94,0.2)]"
+      >
+        {/* Cinematic Glow Inside Card */}
+        <div className="absolute inset-0 bg-gradient-to-br from-[#22c55e]/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
+
+        {/* Image Section */}
+        <div className="relative w-full aspect-video overflow-hidden bg-neutral-100 dark:bg-zinc-950">
+          <img
+            src={item.image}
+            alt={item.title}
+            className="w-full h-full object-cover object-center"
+          />
+          <div className="absolute inset-x-3 top-3 z-10 sm:inset-x-5 sm:top-5 md:inset-x-8 md:top-8">
+            <div className="rounded-2xl border border-white/20 bg-zinc-950/65 p-3 shadow-[0_16px_50px_rgba(0,0,0,0.3)] backdrop-blur-xl sm:p-4 md:p-5">
+              <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+                <h3 className="min-w-0 flex-1 truncate text-sm font-black text-white transition-colors duration-500 group-hover:text-[#22c55e] sm:text-2xl md:text-4xl">
+                  {item.title}
+                </h3>
+
+                <div className="flex shrink-0 items-center justify-center gap-1 sm:gap-2">
+                  {item.langIcons.map((iconSrc, i) => (
+                    <div
+                      key={i}
+                      className="flex h-5 w-5 items-center justify-center rounded-md border border-white/20 bg-white/10 p-0.5 backdrop-blur-md transition-colors duration-500 group-hover:border-[#22c55e]/60 sm:h-8 sm:w-8 sm:rounded-xl sm:p-1.5 md:h-10 md:w-10 md:p-2"
+                    >
+                      <img src={iconSrc} alt="" aria-hidden="true" className="h-full w-full object-contain drop-shadow-md" />
+                    </div>
+                  ))}
+                </div>
+
+                {item.link ? (
+                  <a
+                    href={item.link}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#22c55e] px-2 py-1 text-[8px] font-bold uppercase tracking-wide text-black transition-colors duration-300 hover:bg-white sm:gap-2 sm:px-4 sm:py-2 sm:text-xs sm:tracking-widest"
+                  >
+                    <span className="sm:hidden">Visit</span>
+                    <span className="hidden sm:inline">Visit Live Site</span>
+                    <ExternalLink className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
+                  </a>
+                ) : (
+                  <span className="inline-flex shrink-0 rounded-full border border-white/20 bg-white/10 px-2 py-1 text-[8px] font-bold uppercase tracking-wide text-white/75 sm:px-4 sm:py-2 sm:text-xs sm:tracking-widest">
+                    Internal System
+                  </span>
+                )}
+              </div>
+
+              <p className="mt-2 line-clamp-1 text-[10px] font-medium leading-relaxed text-white/80 sm:mt-3 sm:text-sm md:text-base">
+                {item.description}
+              </p>
+            </div>
+          </div>
+        </div>
+      </motion.div>
+    </div>
+  );
+}
+
+export function ProjectsSection() {
+  const projectListRef = React.useRef<HTMLDivElement>(null);
+
+  React.useEffect(() => {
+    const projectList = projectListRef.current;
+    if (!projectList) return;
+
+    const scrollDuration = 850;
+    const gestureEndDelay = 180;
+    let gestureTimer = 0;
+    let gestureActive = false;
+    let isAnimating = false;
+    let activeCardIndex: number | null = null;
+    let queuedSteps = 0;
+    let animationFrame = 0;
+
+    const getCardStops = () => {
+      const listDocumentTop = window.scrollY + projectList.getBoundingClientRect().top;
+      const cards = Array.from(projectList.querySelectorAll<HTMLElement>("[data-project-card]"));
+
+      return cards.map((card) => {
+        const stickyTop = Number.parseFloat(window.getComputedStyle(card).top) || 0;
+        return Math.max(0, listDocumentTop + card.offsetTop - stickyTop);
+      });
+    };
+
+    const nearestCardIndex = (stops: number[], scrollY: number) => {
+      let nearestIndex = 0;
+      let nearestDistance = Number.POSITIVE_INFINITY;
+
+      stops.forEach((stop, index) => {
+        const distance = Math.abs(stop - scrollY);
+        if (distance < nearestDistance) {
+          nearestDistance = distance;
+          nearestIndex = index;
+        }
+      });
+
+      return nearestIndex;
+    };
+
+    const animateToCard = (stops: number[]) => {
+      if (activeCardIndex === null) return;
+
+      isAnimating = true;
+      const startY = window.scrollY;
+      const targetY = stops[activeCardIndex];
+      const startedAt = performance.now();
+
+      const tick = (now: number) => {
+        const progress = Math.min(1, (now - startedAt) / scrollDuration);
+        const eased = progress < 0.5
+          ? 4 * progress * progress * progress
+          : 1 - Math.pow(-2 * progress + 2, 3) / 2;
+
+        window.scrollTo(0, startY + (targetY - startY) * eased);
+
+        if (progress < 1) {
+          animationFrame = window.requestAnimationFrame(tick);
+          return;
+        }
+
+        animationFrame = 0;
+        window.scrollTo(0, targetY);
+        isAnimating = false;
+
+        if (queuedSteps !== 0 && activeCardIndex !== null) {
+          const direction = Math.sign(queuedSteps);
+          queuedSteps -= direction;
+          activeCardIndex = Math.max(0, Math.min(stops.length - 1, activeCardIndex + direction));
+          animateToCard(stops);
+        } else if (!gestureActive) {
+          activeCardIndex = null;
+        }
+      };
+
+      animationFrame = window.requestAnimationFrame(tick);
+    };
+
+    const handleWheel = (event: WheelEvent) => {
+      if (Math.abs(event.deltaY) < 2 || Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+
+      const stops = getCardStops();
+      if (stops.length < 2) return;
+
+      const scrollY = window.scrollY;
+      const firstStop = stops[0];
+      const lastStop = stops[stops.length - 1];
+      if (scrollY < firstStop || scrollY > lastStop) return;
+
+      const isNewGesture = !gestureActive;
+      const direction = Math.sign(event.deltaY);
+      if (activeCardIndex === null) activeCardIndex = nearestCardIndex(stops, scrollY);
+
+      const plannedIndex = activeCardIndex + queuedSteps;
+      const nextIndex = plannedIndex + direction;
+      if (nextIndex < 0 || nextIndex >= stops.length) {
+        if (isNewGesture && !isAnimating) {
+          activeCardIndex = null;
+          return;
+        }
+        event.preventDefault();
+        return;
+      }
+
+      event.preventDefault();
+
+      if (gestureTimer) window.clearTimeout(gestureTimer);
+      gestureActive = true;
+      gestureTimer = window.setTimeout(() => {
+        gestureActive = false;
+        if (!isAnimating && queuedSteps === 0) activeCardIndex = null;
+      }, gestureEndDelay);
+
+      if (!isNewGesture) return;
+
+      if (isAnimating) {
+        queuedSteps += direction;
+        return;
+      }
+
+      activeCardIndex = nextIndex;
+      animateToCard(stops);
+    };
+
+    projectList.addEventListener("wheel", handleWheel, { passive: false });
+
+    return () => {
+      projectList.removeEventListener("wheel", handleWheel);
+      if (gestureTimer) window.clearTimeout(gestureTimer);
+      if (animationFrame) window.cancelAnimationFrame(animationFrame);
+    };
+  }, []);
+
+  return (
+    <section id="projects" className="w-full py-24 px-4 md:px-10 max-w-[1450px] mx-auto overflow-x-clip">
       
       {/* Header */}
       <motion.div 
@@ -94,79 +311,13 @@ export function ProjectsSection() {
         </div>
       </motion.div>
 
-      {/* Massive 2x2 Cinematic Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 relative">
-        {/* Ambient background glow for the whole grid */}
+      {/* One full-width landscape project per row */}
+      <div ref={projectListRef} className="relative flex flex-col gap-8 md:gap-10">
+        {/* Ambient background glow for the project list */}
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] h-[80%] bg-[#22c55e]/5 blur-[120px] pointer-events-none rounded-full" />
 
         {projects.map((item, idx) => (
-          <motion.div
-            key={item.title}
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-50px" }}
-            transition={{ delay: idx * 0.1, duration: 0.8, ease: "easeOut" }}
-            className="col-span-1 group relative flex flex-col bg-white/5 dark:bg-zinc-900/40 backdrop-blur-xl border border-neutral-200 dark:border-white/10 rounded-3xl overflow-hidden transition-all duration-700 hover:border-[#22c55e]/60 dark:hover:border-[#22c55e]/60 hover:shadow-[0_0_50px_rgba(34,197,94,0.15)] dark:hover:shadow-[0_0_80px_rgba(34,197,94,0.2)]"
-          >
-            {/* Cinematic Glow Inside Card */}
-            <div className="absolute inset-0 bg-gradient-to-br from-[#22c55e]/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
-
-            {/* Image Section */}
-            <div className="relative w-full h-56 sm:h-72 md:h-96 overflow-hidden bg-neutral-100 dark:bg-zinc-950">
-              <img
-                src={item.image}
-                alt={item.title}
-                className="w-full h-full object-cover group-hover:scale-110 group-hover:-rotate-2 transition-transform duration-[1.5s] ease-out"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent opacity-70 group-hover:opacity-90 transition-opacity duration-700" />
-              
-              {/* Category Badge */}
-              <div className="absolute top-4 left-4 sm:top-5 sm:left-5 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full bg-black/75 backdrop-blur-md border border-[#22c55e]/40 text-white text-[10px] sm:text-xs font-bold tracking-widest uppercase shadow-xl group-hover:border-[#22c55e] transition-colors duration-500">
-                {item.category}
-              </div>
-            </div>
-
-            {/* Content Section */}
-            <div className="p-5 sm:p-8 md:p-10 flex flex-col flex-grow justify-between relative z-10">
-              <div>
-                <h3 className="text-2xl sm:text-3xl font-black text-black dark:text-white group-hover:text-[#22c55e] transition-colors duration-500 mb-4 sm:mb-5">
-                  {item.title}
-                </h3>
-                
-                {/* Always-visible Tech Icons under title */}
-                <div className="flex items-center gap-2 sm:gap-3 mb-4 sm:mb-6 flex-wrap">
-                  {item.langIcons.map((iconSrc, i) => (
-                    <div key={i} className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-neutral-100 dark:bg-white/5 backdrop-blur-md border border-neutral-200 dark:border-white/10 flex items-center justify-center p-1.5 sm:p-2 shadow-sm group-hover:border-[#22c55e]/40 group-hover:shadow-[0_0_15px_rgba(34,197,94,0.3)] transition-all duration-500 hover:-translate-y-1">
-                      <img src={iconSrc} alt="Tech Icon" className="w-full h-full object-contain filter drop-shadow-md" />
-                    </div>
-                  ))}
-                </div>
-
-                <p className="text-sm sm:text-base text-neutral-600 dark:text-neutral-400 leading-relaxed font-medium group-hover:text-black dark:group-hover:text-neutral-200 transition-colors duration-500">
-                  {item.description}
-                </p>
-              </div>
-
-              <div className="mt-10 flex items-center justify-between">
-                {/* Specific Live Link Button (Only if available) */}
-                {item.link ? (
-                  <a 
-                    href={item.link} 
-                    target="_blank" 
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#22c55e] text-black font-bold uppercase tracking-widest text-xs hover:bg-white hover:shadow-[0_0_30px_rgba(34,197,94,0.6)] transition-all duration-300"
-                  >
-                    Visit Live Site
-                    <ExternalLink className="w-4 h-4" />
-                  </a>
-                ) : (
-                  <div className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-neutral-800 text-neutral-400 font-bold uppercase tracking-widest text-xs cursor-not-allowed border border-neutral-700">
-                    Internal System
-                  </div>
-                )}
-              </div>
-            </div>
-          </motion.div>
+          <ProjectCard key={item.title} item={item} index={idx} />
         ))}
       </div>
     </section>

@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { ArrowUpRight, Code2, Cpu, Layers, Zap, Globe, Database } from "lucide-react";
+import { ArrowUpRight, Code2, Cpu, Zap, Globe, Database } from "lucide-react";
 import Link from "next/link";
 
 const skills = [
@@ -24,12 +24,6 @@ const services = [
     title: "Digital Marketing & SEO",
     desc: "Search-friendly site structure, useful content, and clear paths for prospective customers.",
     color: "#3b82f6",
-  },
-  {
-    icon: <Layers className="w-6 h-6" />,
-    title: "Graphic Design & Video",
-    desc: "Brand identity, motion graphics, and video content for digital platforms.",
-    color: "#f59e0b",
   },
   {
     icon: <Zap className="w-6 h-6" />,

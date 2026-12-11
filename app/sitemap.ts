@@ -1,0 +1,13 @@
+import type { MetadataRoute } from "next";
+import { SITE_URL } from "@/lib/site";
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  return [
+    { url: SITE_URL, changeFrequency: "monthly", priority: 1 },
+    { url: `${SITE_URL}/projects`, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${SITE_URL}/about`, changeFrequency: "yearly", priority: 0.8 },
+    { url: `${SITE_URL}/contact`, changeFrequency: "yearly", priority: 0.7 },
+    { url: `${SITE_URL}/privacy-policy`, changeFrequency: "yearly", priority: 0.3 },
+    { url: `${SITE_URL}/terms-and-conditions`, changeFrequency: "yearly", priority: 0.3 },
+  ];
+}

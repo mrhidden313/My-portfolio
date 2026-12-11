@@ -72,11 +72,11 @@ export function HomeProjects() {
             href={item.link}
             target="_blank"
             rel="noopener noreferrer"
-            initial={{ opacity: 0, y: 95, scale: 0.82, rotateX: 10 }}
-            whileInView={{ opacity: 1, y: 0, scale: 1, rotateX: 0 }}
+            initial={{ opacity: 0, y: 95, scale: 0.96 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
             viewport={{ once: true, margin: "-40px" }}
             transition={{ delay: idx * 0.16, duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
-            whileHover={{ y: -20, scale: 1.10, rotateZ: idx % 2 === 0 ? 0.6 : -0.6 }}
+            whileHover={{ y: -8, scale: 1.03 }}
             className="group relative bg-white/95 dark:bg-zinc-950/85 backdrop-blur-3xl border border-neutral-200 dark:border-white/15 hover:border-[#16a34a] dark:hover:border-[#22c55e] rounded-3xl p-6 flex flex-col justify-between transition-all duration-500 shadow-sm hover:shadow-2xl dark:shadow-none dark:hover:shadow-[0_35px_80px_rgba(34,197,94,0.45)] cursor-pointer overflow-hidden"
           >
             {/* Top Green Laser Line */}
@@ -87,7 +87,7 @@ export function HomeProjects() {
               <img
                 src={item.image}
                 alt={item.title}
-                className="w-full h-full object-cover group-hover:scale-125 group-hover:-rotate-2 transition-all duration-700 ease-out"
+                className="w-full h-full object-cover object-center origin-center group-hover:scale-110 transition-transform duration-700 ease-out"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               
