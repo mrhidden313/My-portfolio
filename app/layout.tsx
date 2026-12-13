@@ -10,11 +10,11 @@ import { CONTACT_EMAIL, PERSON_NAME, SITE_NAME, SITE_URL } from "@/lib/site";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Farman Khan | Full-Stack Developer",
+    default: `${PERSON_NAME} | Full-Stack Developer`,
     template: "%s | FKTECH",
   },
   description:
-    "Farman Khan builds business websites, full-stack web applications, APIs, and workflow automation. Explore selected work and get in touch.",
+    `${PERSON_NAME} builds business websites, full-stack web applications, APIs, and workflow automation. Explore selected work and get in touch.`,
   applicationName: SITE_NAME,
   authors: [{ name: PERSON_NAME, url: `${SITE_URL}/about` }],
   creator: PERSON_NAME,
@@ -25,15 +25,15 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: SITE_URL,
     siteName: SITE_NAME,
-    title: "Farman Khan | Full-Stack Developer",
+    title: `${PERSON_NAME} | Full-Stack Developer`,
     description:
-      "Business websites, web applications, APIs, and workflow automation built by Farman Khan.",
+      `Business websites, web applications, APIs, and workflow automation built by ${PERSON_NAME}.`,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Farman Khan | Full-Stack Developer",
+    title: `${PERSON_NAME} | Full-Stack Developer`,
     description:
-      "Business websites, web applications, APIs, and workflow automation built by Farman Khan.",
+      `Business websites, web applications, APIs, and workflow automation built by ${PERSON_NAME}.`,
   },
   robots: {
     index: true,
@@ -57,7 +57,7 @@ const structuredData = {
       url: SITE_URL,
       name: SITE_NAME,
       description:
-        "Portfolio of Farman Khan, a full-stack developer building websites, web applications, APIs, and automation systems.",
+        `Portfolio of ${PERSON_NAME}, a full-stack developer building websites, web applications, APIs, and automation systems.`,
       inLanguage: "en",
       publisher: { "@id": `${SITE_URL}/#person` },
     },
@@ -101,7 +101,7 @@ export default function RootLayout({
             {children}
             <HalftoneWordmarkFooter
               wordmark="FKTECH"
-              label="Farman Khan · FKTECH"
+              label={`${PERSON_NAME} · FKTECH`}
               meta="Full-stack development · APIs · Automation"
               columns={[
                 {
@@ -116,7 +116,7 @@ export default function RootLayout({
                   title: "Connect",
                   links: [
                     { label: "Contact", href: "/contact" },
-                    { label: "Email Farman", href: `mailto:${CONTACT_EMAIL}` },
+                    { label: `Email ${PERSON_NAME}`, href: `mailto:${CONTACT_EMAIL}` },
                     { label: "GitHub", href: "https://github.com/mrhidden313" },
                   ],
                 },

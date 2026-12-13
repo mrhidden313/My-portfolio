@@ -7,6 +7,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Rocket, Award, ArrowRight } from "lucide-react";
+import { GIVEN_NAME, PERSON_NAME, PERSON_TITLE, RESUME_FILENAME } from "@/lib/site";
 
 
 
@@ -126,8 +127,8 @@ export default function FinalPortfolioPage() {
                 transition={{ duration: 0.8, delay: 0.1, type: "spring", bounce: 0.4 }}
               >
                 <h1 className="text-[2.5rem] sm:text-[4.5rem] md:text-[7rem] lg:text-[7.8rem] font-black tracking-tighter leading-[0.85] mb-4 font-sans">
-                  <span className="text-black dark:text-white">Farman</span><br />
-                  <span className="text-[#22c55e] drop-shadow-[0_0_20px_rgba(34,197,94,0.4)]">Khan.</span>
+                  <span className="text-black dark:text-white">{PERSON_TITLE}</span><br />
+                  <span className="text-green-700 dark:text-[#22c55e] dark:drop-shadow-[0_0_20px_rgba(34,197,94,0.4)]">{GIVEN_NAME}.</span>
                 </h1>
               </motion.div>
 
@@ -138,9 +139,9 @@ export default function FinalPortfolioPage() {
                 transition={{ duration: 0.8, delay: 0.2, type: "spring", bounce: 0.4 }}
                 className="flex items-start gap-4 mb-6"
               >
-                <span className="text-[#22c55e] font-mono text-2xl md:text-3xl font-bold mt-1">{'</>'}</span>
+                <span className="text-green-700 dark:text-[#22c55e] font-mono text-2xl md:text-3xl font-bold mt-1">{'</>'}</span>
                 <h2 className="text-xl md:text-2xl lg:text-3xl text-black dark:text-white font-medium leading-[1.3] tracking-wide">
-                  FULL-STACK <span className="text-[#22c55e] font-bold">DEVELOPER</span>
+                  FULL-STACK <span className="text-green-700 dark:text-[#22c55e] font-bold">DEVELOPER</span>
                 </h2>
               </motion.div>
 
@@ -149,7 +150,7 @@ export default function FinalPortfolioPage() {
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.3, type: "spring", bounce: 0.4 }}
-                className="text-neutral-600 dark:text-neutral-400 text-base md:text-xl font-light leading-relaxed mb-8 tracking-wide max-w-xl"
+                className="text-neutral-700 dark:text-neutral-400 text-base md:text-xl font-normal dark:font-light leading-relaxed mb-8 tracking-wide max-w-xl"
               >
                 I work with businesses to build websites, web apps, and software that fit their needs.
               </motion.p>
@@ -161,7 +162,7 @@ export default function FinalPortfolioPage() {
                 transition={{ duration: 0.8, delay: 0.4, type: "spring", bounce: 0.4 }}
                 className="mb-8"
               >
-                <h3 className="text-[#22c55e] font-bold tracking-[0.2em] text-xs md:text-sm mb-4 uppercase">Tech Stack</h3>
+                <h3 className="text-green-800 dark:text-[#22c55e] font-bold tracking-[0.2em] text-xs md:text-sm mb-4 uppercase">Tech Stack</h3>
 
                 <div className="grid grid-cols-5 gap-y-5 gap-x-3 max-w-md opacity-90">
                   {[
@@ -207,7 +208,7 @@ export default function FinalPortfolioPage() {
                           <img src={icon.src} className={`w-9 h-9 md:w-11 md:h-11 ${icon.invert ? 'dark:invert opacity-90' : ''}`} alt={icon.alt} />
                         </div>
                       )}
-                      <span className="text-[9px] text-neutral-600 dark:text-neutral-400 font-semibold">{icon.alt}</span>
+                      <span className="text-[9px] text-neutral-800 dark:text-neutral-400 font-semibold">{icon.alt}</span>
                     </motion.div>
                   ))}
                 </div>
@@ -226,8 +227,8 @@ export default function FinalPortfolioPage() {
                     whileTap={{ scale: 0.95 }}
                     className="inline-flex items-center gap-3 px-6 py-3.5 rounded-xl border border-[#22c55e]/40 bg-[#22c55e]/10 backdrop-blur-md cursor-pointer transition-colors"
                   >
-                    <span className="text-[#22c55e] font-mono text-base md:text-lg">{'>_'}</span>
-                    <span className="text-[#22c55e] font-mono tracking-wide text-xs md:text-sm font-bold">let's_build_together</span>
+                    <span className="text-green-800 dark:text-[#22c55e] font-mono text-base md:text-lg">{'>_'}</span>
+                    <span className="text-green-800 dark:text-[#22c55e] font-mono tracking-wide text-xs md:text-sm font-bold">let&apos;s_build_together</span>
                   </motion.div>
                 </Link>
               </motion.div>
@@ -250,7 +251,7 @@ export default function FinalPortfolioPage() {
                   {/* Zoomed Full-Cover WebP Hero Portrait - Grabs the entire frame without empty gaps */}
                   <Image
                     src="/final.webp"
-                    alt="Farman Khan — Full Stack Developer"
+                    alt={`${PERSON_NAME} — Full Stack Developer`}
                     fill
                     priority
                     sizes="(max-width: 768px) 100vw, 450px"
@@ -312,9 +313,9 @@ export default function FinalPortfolioPage() {
                   </Link>
                   <a
                     href="/Farman_Khan_Resume.pdf"
-                    download="Farman_Khan_Resume.pdf"
+                    download={RESUME_FILENAME}
                     className="px-4 py-2 sm:px-5 sm:py-2.5 rounded-full bg-transparent hover:bg-neutral-100 dark:hover:bg-white/10 text-black dark:text-white font-bold text-[11px] sm:text-xs uppercase tracking-wider transition-all flex items-center gap-1.5 cursor-pointer"
-                    title="Download Farman Khan Resume PDF"
+                    title={`Download ${PERSON_NAME} Resume PDF`}
                   >
                     Hire Me (CV)
                   </a>
@@ -338,9 +339,9 @@ export default function FinalPortfolioPage() {
           <div className="w-full px-3 md:px-8 max-w-[1550px] mx-auto flex flex-col items-center">
             <div className="w-full text-center mb-16">
               <h2 className="text-3xl md:text-5xl font-black tracking-tight text-black dark:text-white mb-4">
-                INTERACTIVE <span className="text-[#22c55e]">SYSTEMS</span>
+                INTERACTIVE <span className="text-green-700 dark:text-[#22c55e]">SYSTEMS</span>
               </h2>
-              <p className="text-gray-400 text-lg md:text-xl max-w-2xl mx-auto font-light">
+              <p className="text-neutral-700 dark:text-gray-400 text-lg md:text-xl max-w-2xl mx-auto font-normal dark:font-light">
                 A visual experiment in motion, paired with a few ideas that shape how I build useful digital products.
               </p>
             </div>

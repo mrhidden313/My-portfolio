@@ -5,7 +5,11 @@ import { useState, useRef } from "react";
 import { motion } from "framer-motion";
 import { Mail, Phone, MapPin, Send, ArrowRight, CheckCircle2, PhoneCall, FileDown } from "lucide-react";
 import Link from "next/link";
+import { PERSON_NAME, RESUME_FILENAME } from "@/lib/site";
 import emailjs from '@emailjs/browser';
+
+const fieldLabel = "text-xs font-bold text-neutral-700 dark:text-neutral-400 uppercase tracking-widest pl-1 group-focus-within:text-green-800 dark:group-focus-within:text-[#22c55e] transition-colors";
+const fieldStyle = "w-full bg-white dark:bg-black/40 border border-neutral-200 dark:border-white/10 rounded-xl px-5 py-4 text-black dark:text-white placeholder:text-neutral-600 focus:outline-none focus:border-[#22c55e]/50 focus:ring-1 focus:ring-[#22c55e]/50 transition-all hover:border-[#22c55e]/30 shadow-sm";
 
 export default function ContactPage() {
   const formRef = useRef<HTMLFormElement>(null);
@@ -54,16 +58,16 @@ export default function ContactPage() {
           >
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#22c55e]/10 border border-[#22c55e]/30 mb-6">
               <span className="w-2 h-2 rounded-full bg-[#22c55e] animate-pulse" />
-              <span className="text-xs font-bold tracking-widest text-[#22c55e] uppercase">
+              <span className="text-xs font-bold tracking-widest text-green-800 dark:text-[#22c55e] uppercase">
                 Let&apos;s Talk
               </span>
             </div>
             
             <h1 className="text-4xl sm:text-5xl md:text-7xl font-black tracking-tight text-black dark:text-white leading-tight mb-6">
-              Get in <span className="text-[#22c55e] drop-shadow-[0_0_25px_rgba(34,197,94,0.4)]">Touch.</span>
+              Get in <span className="text-green-700 dark:text-[#22c55e] dark:drop-shadow-[0_0_25px_rgba(34,197,94,0.4)]">Touch.</span>
             </h1>
             
-            <p className="text-neutral-600 dark:text-neutral-400 text-base sm:text-lg font-light leading-relaxed">
+            <p className="text-neutral-700 dark:text-neutral-400 text-base sm:text-lg font-normal dark:font-light leading-relaxed">
               Have a project in mind, need a full-stack developer, or just want to chat about tech? Drop a message below or connect directly for a 1:1 architecture call.
             </p>
           </motion.div>
@@ -89,8 +93,8 @@ export default function ContactPage() {
                   {item.icon}
                 </div>
                 <div className="min-w-0">
-                  <h3 className="text-xs sm:text-sm font-bold text-neutral-500 uppercase tracking-wider mb-0.5 sm:mb-1">{item.title}</h3>
-                  <p className="text-sm sm:text-lg font-medium text-black dark:text-white group-hover:text-[#22c55e] transition-colors truncate sm:whitespace-normal">{item.info}</p>
+                  <h3 className="text-xs sm:text-sm font-bold text-neutral-600 dark:text-neutral-500 uppercase tracking-wider mb-0.5 sm:mb-1">{item.title}</h3>
+                  <p className="text-sm sm:text-lg font-medium text-black dark:text-white group-hover:text-green-800 dark:group-hover:text-[#22c55e] transition-colors truncate sm:whitespace-normal">{item.info}</p>
                 </div>
                 </>
               );
@@ -108,25 +112,25 @@ export default function ContactPage() {
             {/* ── CV / RESUME DOWNLOAD CARD ── */}
             <a 
               href="/Farman_Khan_Resume.pdf"
-              download="Farman_Khan_Resume.pdf"
+              download={RESUME_FILENAME}
               className="group flex items-center gap-4 sm:gap-6 p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-[#22c55e]/15 via-white/[0.03] to-[#16a34a]/10 border border-[#22c55e]/40 hover:border-[#22c55e] hover:shadow-[0_0_30px_rgba(34,197,94,0.35)] transition-all duration-300 cursor-pointer"
-              title="Download Farman Khan Executive CV"
+              title={`Download ${PERSON_NAME} Executive CV`}
             >
               <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#22c55e] flex items-center justify-center text-black group-hover:scale-110 shadow-lg shrink-0 transition-transform">
                 <FileDown className="w-6 h-6 font-black" />
               </div>
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2 mb-0.5">
-                  <span className="text-[10px] sm:text-xs font-bold text-[#16a34a] dark:text-[#22c55e] uppercase tracking-wider">Official Document</span>
-                  <span className="text-[9px] px-1.5 py-0.5 rounded bg-[#22c55e]/20 text-[#22c55e] font-mono font-bold">PDF</span>
+                  <span className="text-[10px] sm:text-xs font-bold text-green-800 dark:text-[#22c55e] uppercase tracking-wider">Official Document</span>
+                  <span className="text-[9px] px-1.5 py-0.5 rounded bg-[#22c55e]/20 text-green-800 dark:text-[#22c55e] font-mono font-bold">PDF</span>
                 </div>
-                <h4 className="text-sm sm:text-base font-black text-black dark:text-white group-hover:text-[#22c55e] transition-colors">Download Resume / CV</h4>
+                <h4 className="text-sm sm:text-base font-black text-black dark:text-white group-hover:text-green-800 dark:group-hover:text-[#22c55e] transition-colors">Download Resume / CV</h4>
                 <p className="text-xs text-neutral-600 dark:text-neutral-400 mt-0.5">Resume and experience details in PDF</p>
               </div>
               <ArrowRight className="w-5 h-5 text-[#22c55e] group-hover:translate-x-1.5 transition-transform" />
             </a>
 
-            <div className="p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-[#22c55e]/10 via-zinc-900/40 to-transparent border border-[#22c55e]/20 relative overflow-hidden group hover:border-[#22c55e]/50 transition-all duration-500 hover:shadow-[0_0_30px_rgba(34,197,94,0.15)]">
+            <div className="p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-[#22c55e]/10 via-white to-green-50 dark:via-zinc-900/40 dark:to-transparent border border-[#22c55e]/20 relative overflow-hidden group hover:border-[#22c55e]/50 transition-all duration-500 hover:shadow-[0_0_30px_rgba(34,197,94,0.15)]">
               <motion.div 
                 animate={{ y: [0, -10, 0] }} 
                 transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
@@ -134,9 +138,9 @@ export default function ContactPage() {
               >
                 <Send className="w-20 h-20 sm:w-24 sm:h-24 rotate-12" />
               </motion.div>
-              <h3 className="text-lg sm:text-xl font-bold text-black dark:text-white mb-2 relative z-10 group-hover:text-[#22c55e] transition-colors">Freelance Status</h3>
-              <p className="text-neutral-600 dark:text-neutral-400 font-light relative z-10 mb-5 text-sm sm:text-base">Available to discuss websites, web apps, and automation projects.</p>
-              <Link href="/#projects" className="inline-flex items-center gap-2 text-[#22c55e] font-bold text-xs sm:text-sm uppercase tracking-wider hover:gap-4 transition-all relative z-10">
+              <h3 className="text-lg sm:text-xl font-bold text-black dark:text-white mb-2 relative z-10 group-hover:text-green-800 dark:group-hover:text-[#22c55e] transition-colors">Freelance Status</h3>
+              <p className="text-neutral-700 dark:text-neutral-400 font-normal dark:font-light relative z-10 mb-5 text-sm sm:text-base">Available to discuss websites, web apps, and automation projects.</p>
+              <Link href="/#projects" className="inline-flex items-center gap-2 text-green-800 dark:text-[#22c55e] font-bold text-xs sm:text-sm uppercase tracking-wider hover:gap-4 transition-all relative z-10">
                 View My Projects <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
@@ -161,7 +165,7 @@ export default function ContactPage() {
                     Project Discussion on WhatsApp
                   </div>
                   <h3 className="text-xl sm:text-2xl font-black text-white tracking-tight">
-                    Message Farman Khan on WhatsApp
+                    Message {PERSON_NAME} on WhatsApp
                   </h3>
                   <p className="text-neutral-300 text-xs sm:text-sm mt-1.5 leading-relaxed max-w-md">
                     Send a WhatsApp message to discuss your project, website, or web app.
@@ -175,7 +179,7 @@ export default function ContactPage() {
                 </div>
 
                 <a
-                  href="https://wa.me/923299736086?text=Hi%20Farman,%20I%20would%20like%20to%20schedule%20a%201:1%20Discovery%20Call%20for%20a%20project."
+                  href={`https://wa.me/923299736086?text=Hi%20${encodeURIComponent(PERSON_NAME)},%20I%20would%20like%20to%20schedule%20a%201:1%20Discovery%20Call%20for%20a%20project.`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-3 px-6 py-4 rounded-2xl bg-[#22c55e] hover:bg-[#16a34a] text-black font-black text-sm uppercase tracking-wider transition-all duration-300 shadow-[0_0_30px_rgba(34,197,94,0.5)] hover:scale-105 shrink-0"
@@ -197,46 +201,46 @@ export default function ContactPage() {
                 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="flex flex-col gap-2 group">
-                    <label className="text-xs font-bold text-neutral-600 dark:text-neutral-400 uppercase tracking-widest pl-1 group-focus-within:text-[#22c55e] transition-colors">Your Name</label>
+                    <label className={fieldLabel}>Your Name</label>
                     <input 
                       type="text" 
                       name="user_name"
                       required
                       placeholder="John Doe"
-                      className="w-full bg-white dark:bg-black/40 border border-neutral-200 dark:border-white/10 rounded-xl px-5 py-4 text-black dark:text-white placeholder:text-neutral-400 dark:placeholder:text-neutral-600 focus:outline-none focus:border-[#22c55e]/50 focus:ring-1 focus:ring-[#22c55e]/50 transition-all hover:border-[#22c55e]/30 shadow-sm"
+                      className={fieldStyle}
                     />
                   </div>
                   <div className="flex flex-col gap-2 group">
-                    <label className="text-xs font-bold text-neutral-600 dark:text-neutral-400 uppercase tracking-widest pl-1 group-focus-within:text-[#22c55e] transition-colors">Your Email</label>
+                    <label className={fieldLabel}>Your Email</label>
                     <input 
                       type="email" 
                       name="user_email"
                       required
                       placeholder="john@example.com"
-                      className="w-full bg-white dark:bg-black/40 border border-neutral-200 dark:border-white/10 rounded-xl px-5 py-4 text-black dark:text-white placeholder:text-neutral-400 dark:placeholder:text-neutral-600 focus:outline-none focus:border-[#22c55e]/50 focus:ring-1 focus:ring-[#22c55e]/50 transition-all hover:border-[#22c55e]/30 shadow-sm"
+                      className={fieldStyle}
                     />
                   </div>
                 </div>
 
                 <div className="flex flex-col gap-2 group">
-                  <label className="text-xs font-bold text-neutral-600 dark:text-neutral-400 uppercase tracking-widest pl-1 group-focus-within:text-[#22c55e] transition-colors">Subject</label>
+                  <label className={fieldLabel}>Subject</label>
                   <input 
                     type="text" 
                     name="subject"
                     required
                     placeholder="Project Inquiry / Job Offer"
-                    className="w-full bg-white dark:bg-black/40 border border-neutral-200 dark:border-white/10 rounded-xl px-5 py-4 text-black dark:text-white placeholder:text-neutral-400 dark:placeholder:text-neutral-600 focus:outline-none focus:border-[#22c55e]/50 focus:ring-1 focus:ring-[#22c55e]/50 transition-all hover:border-[#22c55e]/30 shadow-sm"
+                    className={fieldStyle}
                   />
                 </div>
 
                 <div className="flex flex-col gap-2 group">
-                  <label className="text-xs font-bold text-neutral-600 dark:text-neutral-400 uppercase tracking-widest pl-1 group-focus-within:text-[#22c55e] transition-colors">Message</label>
+                  <label className={fieldLabel}>Message</label>
                   <textarea 
                     name="message"
                     required
                     rows={6}
                     placeholder="Tell me about your project..."
-                    className="w-full bg-white dark:bg-black/40 border border-neutral-200 dark:border-white/10 rounded-xl px-5 py-4 text-black dark:text-white placeholder:text-neutral-400 dark:placeholder:text-neutral-600 focus:outline-none focus:border-[#22c55e]/50 focus:ring-1 focus:ring-[#22c55e]/50 transition-all resize-none hover:border-[#22c55e]/30 shadow-sm"
+                    className={`${fieldStyle} resize-none`}
                   ></textarea>
                 </div>
 

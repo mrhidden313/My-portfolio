@@ -4,11 +4,12 @@ import * as React from "react";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useTheme } from "next-themes";
-import { Sun, Moon, Menu, X, ArrowRight, Sparkles, FileDown } from "lucide-react";
+import { Sun, Moon, X, ArrowRight, FileDown } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { RESUME_FILENAME } from "@/lib/site";
 import Link from "next/link";
 import Image from "next/image";
-import { useRouter, usePathname } from "next/navigation";
+import { usePathname } from "next/navigation";
 
 const navItems = [
   { name: "Home", href: "/" },
@@ -17,51 +18,39 @@ const navItems = [
   { name: "Contact", href: "/contact" },
 ];
 
+function subscribeToScroll(onChange: () => void) {
+  window.addEventListener("scroll", onChange, { passive: true });
+  return () => window.removeEventListener("scroll", onChange);
+}
+
 export function Navbar() {
   const pathname = usePathname();
   const activeTab =
     navItems.find(
       (item) => item.href === pathname || (pathname === "/" && item.href === "/")
     )?.name ?? "Home";
-  const { theme, setTheme, resolvedTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
+  const { setTheme, resolvedTheme } = useTheme();
+  const isScrolled = React.useSyncExternalStore(
+    subscribeToScroll,
+    () => window.scrollY > 60,
+    () => null,
+  );
+  const mounted = isScrolled !== null;
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
+  // Release the scroll lock when the drawer closes or the desktop navbar takes over.
   useEffect(() => {
-    setMounted(true);
-    if (typeof window !== "undefined") {
-      if (window.history && "scrollRestoration" in window.history) {
-        window.history.scrollRestoration = "manual";
-      }
-      window.scrollTo({ top: 0, behavior: "smooth" });
-
-      const handleScroll = () => {
-        if (window.scrollY > 60) {
-          setIsScrolled(true);
-        } else {
-          setIsScrolled(false);
-        }
-      };
-      window.addEventListener("scroll", handleScroll, { passive: true });
-      return () => window.removeEventListener("scroll", handleScroll);
-    }
-  }, []);
-
-  // Close mobile drawer on route change
-  useEffect(() => {
-    setMobileMenuOpen(false);
-  }, [pathname]);
-
-  // Lock body scroll when mobile menu is open
-  useEffect(() => {
-    if (mobileMenuOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "unset";
-    }
+    if (!mobileMenuOpen) return;
+    const desktop = window.matchMedia("(min-width: 48rem)");
+    const closeMenu = () => setMobileMenuOpen(false);
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    desktop.addEventListener("change", closeMenu);
+    window.addEventListener("popstate", closeMenu);
     return () => {
-      document.body.style.overflow = "unset";
+      desktop.removeEventListener("change", closeMenu);
+      window.removeEventListener("popstate", closeMenu);
+      document.body.style.overflow = previousOverflow;
     };
   }, [mobileMenuOpen]);
 
@@ -228,7 +217,7 @@ export function Navbar() {
                           initial={{ rotate: 90, opacity: 0 }}
                           animate={{ rotate: 0, opacity: 1 }}
                           transition={{ duration: 0.3 }}
-                          className="relative z-10 flex items-center gap-1.5 text-amber-600 font-bold tracking-wide"
+                          className="relative z-10 flex items-center gap-1.5 text-amber-800 font-bold tracking-wide"
                         >
                           <Sun className="w-4 h-4 fill-amber-400/50 drop-shadow-[0_0_8px_orange]" />
                           <span className="text-sm">White</span>
@@ -308,7 +297,7 @@ export function Navbar() {
                           <span>Dark</span>
                         </div>
                       ) : (
-                        <div className="flex items-center gap-1.5 text-amber-600 font-bold text-sm">
+                        <div className="flex items-center gap-1.5 text-amber-800 font-bold text-sm">
                           <Sun className="w-3.5 h-3.5 fill-amber-400/50" />
                           <span>White</span>
                         </div>
@@ -415,7 +404,7 @@ export function Navbar() {
               <div className="pt-6 border-t border-neutral-200 dark:border-white/10 flex flex-col gap-4">
                 {/* Theme Mode Selector inside Drawer */}
                 <div className="flex items-center justify-between px-2">
-                  <span className="text-xs font-bold text-neutral-500 uppercase tracking-wider">Appearance</span>
+                  <span className="text-xs font-bold text-neutral-600 dark:text-neutral-500 uppercase tracking-wider">Appearance</span>
                   <button
                     onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
                     className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-neutral-100 dark:bg-white/10 text-xs font-bold text-black dark:text-white"
@@ -438,9 +427,9 @@ export function Navbar() {
                 <div className="flex flex-col gap-2.5">
                   <a
                     href="/Farman_Khan_Resume.pdf"
-                    download="Farman_Khan_Resume.pdf"
+                    download={RESUME_FILENAME}
                     onClick={() => setMobileMenuOpen(false)}
-                    className="w-full py-3 rounded-xl border border-[#22c55e]/40 hover:border-[#22c55e] bg-[#22c55e]/10 text-[#16a34a] dark:text-[#22c55e] font-black text-center text-xs flex items-center justify-center gap-2 transition-all active:scale-95"
+                    className="w-full py-3 rounded-xl border border-[#22c55e]/40 hover:border-[#22c55e] bg-[#22c55e]/10 text-green-800 dark:text-[#22c55e] font-black text-center text-xs flex items-center justify-center gap-2 transition-all active:scale-95"
                   >
                     <FileDown className="w-4 h-4 font-black" />
                     <span>Download CV (PDF)</span>

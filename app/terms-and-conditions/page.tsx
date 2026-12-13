@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { LegalPageShell } from "@/components/LegalPageShell";
 import { pageMetadata } from "@/lib/seo";
+import { PERSON_NAME } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata(
   "Terms and Conditions | FKTECH",
-  "Terms for using the FKTECH portfolio, viewing project work, following external links, and contacting Farman Khan about services.",
+  `Terms for using the FKTECH portfolio, viewing project work, following external links, and contacting ${PERSON_NAME} about services.`,
   "/terms-and-conditions",
 );
 
@@ -17,14 +18,14 @@ export default function TermsAndConditionsPage() {
       <section>
         <h2 className="mb-2 text-xl font-black text-black dark:text-white">Using this website</h2>
         <p>
-          You may browse this site for personal and professional information, review the showcased work, and contact Farman Khan about a project. Do not misuse the site, attempt to disrupt its operation, or use its contact form to send unlawful, harmful, or unsolicited material.
+          You may browse this site for personal and professional information, review the showcased work, and contact {PERSON_NAME} about a project. Do not misuse the site, attempt to disrupt its operation, or use its contact form to send unlawful, harmful, or unsolicited material.
         </p>
       </section>
 
       <section>
         <h2 className="mb-2 text-xl font-black text-black dark:text-white">Portfolio material and project work</h2>
         <p>
-          Unless stated otherwise, the written content and presentation of this portfolio belong to Farman Khan. Project names, logos, product imagery, and other client or third-party materials remain the property of their respective owners. A project appearing here does not transfer ownership or grant permission to reuse its assets. Ask the relevant rights holder before copying or republishing material.
+          Unless stated otherwise, the written content and presentation of this portfolio belong to {PERSON_NAME}. Project names, logos, product imagery, and other client or third-party materials remain the property of their respective owners. A project appearing here does not transfer ownership or grant permission to reuse its assets. Ask the relevant rights holder before copying or republishing material.
         </p>
       </section>
 
@@ -45,7 +46,7 @@ export default function TermsAndConditionsPage() {
       <section>
         <h2 className="mb-2 text-xl font-black text-black dark:text-white">Separate project agreements</h2>
         <p>
-          These website terms do not set the scope, price, delivery dates, support, or ownership terms for freelance or client work. Any engagement with Farman Khan will be governed by the separate proposal or agreement made for that project.
+          These website terms do not set the scope, price, delivery dates, support, or ownership terms for freelance or client work. Any engagement with {PERSON_NAME} will be governed by the separate proposal or agreement made for that project.
         </p>
       </section>
 

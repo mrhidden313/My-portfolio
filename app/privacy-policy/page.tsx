@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { LegalPageShell } from "@/components/LegalPageShell";
 import { pageMetadata } from "@/lib/seo";
-import { CONTACT_EMAIL } from "@/lib/site";
+import { CONTACT_EMAIL, PERSON_NAME } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata(
   "Privacy Policy | FKTECH",
@@ -18,7 +18,7 @@ export default function PrivacyPolicyPage() {
       <section>
         <h2 className="mb-2 text-xl font-black text-black dark:text-white">Information you provide</h2>
         <p>
-          If you use the contact form, it asks for your name, email address, subject, and message. The form sends those details through EmailJS so Farman Khan can receive and respond to your enquiry. Please avoid including sensitive information that is not needed for the conversation.
+          If you use the contact form, it asks for your name, email address, subject, and message. The form sends those details through EmailJS so {PERSON_NAME} can receive and respond to your enquiry. Please avoid including sensitive information that is not needed for the conversation.
         </p>
       </section>
 
@@ -46,7 +46,7 @@ export default function PrivacyPolicyPage() {
       <section>
         <h2 className="mb-2 text-xl font-black text-black dark:text-white">Retention and your requests</h2>
         <p>
-          Messages are kept for as long as needed to respond and manage the related correspondence. EmailJS may retain service logs or message history according to its account settings and retention policy. To ask about, correct, or request deletion of a message sent to Farman Khan, email <a className="font-semibold text-[#16a34a] underline underline-offset-4 dark:text-[#22c55e]" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+          Messages are kept for as long as needed to respond and manage the related correspondence. EmailJS may retain service logs or message history according to its account settings and retention policy. To ask about, correct, or request deletion of a message sent to {PERSON_NAME}, email <a className="font-semibold text-[#16a34a] underline underline-offset-4 dark:text-[#22c55e]" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
         </p>
       </section>
 

@@ -1,3 +1,5 @@
+import { PERSON_NAME } from "@/lib/site";
+
 export function SiteSocialImage() {
   return (
     <div
@@ -32,7 +34,7 @@ export function SiteSocialImage() {
           FKTECH
         </div>
         <div style={{ display: "flex", flexDirection: "column", fontSize: "72px", lineHeight: 1.08, fontWeight: 800, letterSpacing: "-3px" }}>
-          <span>Farman Khan</span>
+          <span>{PERSON_NAME}</span>
           <span style={{ color: "#22c55e" }}>Full-Stack Developer</span>
         </div>
         <div style={{ display: "flex", color: "#c2cec5", fontSize: "27px" }}>

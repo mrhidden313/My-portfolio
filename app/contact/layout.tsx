@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
+import { PERSON_NAME } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata(
-  "Contact Farman Khan | Start a Project",
-  "Contact Farman Khan about a website, web application, API, or automation project. Send a project enquiry by email or WhatsApp.",
+  `Contact ${PERSON_NAME} | Start a Project`,
+  `Contact ${PERSON_NAME} about a website, web application, API, or automation project. Send a project enquiry by email or WhatsApp.`,
   "/contact",
 );
 

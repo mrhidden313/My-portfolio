@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { ArrowUpRight } from "lucide-react";
+import { PERSON_NAME } from "@/lib/site";
 
 export interface FooterLink {
   label: string;
@@ -221,7 +222,7 @@ export default function HalftoneWordmarkFooter({
       </div>
 
       <div className="absolute inset-x-5 bottom-4 z-10 flex items-center justify-between border-t border-white/15 pt-3 font-mono text-[9px] uppercase tracking-[0.15em] text-[#a3afa6] sm:inset-x-8 md:inset-x-12">
-        <span>© FKTECH · Farman Khan</span>
+        <span>© FKTECH · {PERSON_NAME}</span>
         <button
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}

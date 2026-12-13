@@ -106,7 +106,7 @@ export function HomeProjects() {
                 <p className="text-xs text-neutral-600 dark:text-neutral-400 mt-2 mb-3 line-clamp-3 leading-relaxed group-hover:text-neutral-900 dark:group-hover:text-neutral-300 transition-colors duration-300">
                   {item.description}
                 </p>
-                <p className="text-xs md:text-sm text-neutral-600 dark:text-neutral-400 font-bold group-hover:translate-x-2 group-hover:text-[#16a34a] dark:group-hover:text-[#22c55e] transition-all duration-300">
+                <p className="text-xs md:text-sm text-neutral-600 dark:text-neutral-400 font-bold group-hover:translate-x-2 group-hover:text-green-800 dark:group-hover:text-[#22c55e] transition-all duration-300">
                   Visit Live Project →
                 </p>
               </div>

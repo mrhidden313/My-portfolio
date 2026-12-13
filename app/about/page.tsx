@@ -4,6 +4,7 @@ import * as React from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowUpRight, Code2, Cpu, Zap, Globe, Database } from "lucide-react";
 import Link from "next/link";
+import { GIVEN_NAME, PERSON_NAME, PERSON_TITLE } from "@/lib/site";
 
 const skills = [
   { category: "Frontend", color: "#22c55e", items: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Framer Motion", "Three.js"] },
@@ -50,14 +51,14 @@ export default function AboutPage() {
 
       {/* ── HERO BG IMAGE ── */}
       <div className="absolute top-0 left-0 w-full h-[140vh] z-0 overflow-hidden flex justify-center pointer-events-none">
-        <motion.div style={{ scale, y }} className="w-full h-full max-w-[1600px] origin-top">
+        <motion.div style={{ scale, y }} className="w-full h-full max-w-[1600px] origin-top translate-x-[20%] lg:translate-x-[14%] dark:translate-x-0">
           <motion.img
             initial={{ scale: 1.05 }}
             animate={{ scale: 1 }}
             transition={{ duration: 1.5, ease: "easeOut" }}
             src="/farman.webp"
-            alt="Farman Khan — Full Stack Developer"
-            className="w-full h-full object-contain object-top opacity-90 pt-6 md:pt-10"
+            alt={`${PERSON_NAME} — Full Stack Developer`}
+            className="w-full h-auto max-h-full dark:h-full object-contain object-top opacity-90 pt-6 md:pt-10"
             style={{
               WebkitMaskImage: "linear-gradient(to right, transparent 0%, black 15%, black 85%, transparent 100%), linear-gradient(to bottom, black 60%, transparent 100%)",
               maskImage: "linear-gradient(to right, transparent 0%, black 15%, black 85%, transparent 100%), linear-gradient(to bottom, black 60%, transparent 100%)",
@@ -66,8 +67,8 @@ export default function AboutPage() {
             }}
           />
         </motion.div>
+        <div className="absolute inset-0 bg-linear-to-r from-background via-background/95 via-[max(50%,190px)] to-transparent to-65% lg:via-[42%] xl:via-35% dark:hidden" />
       </div>
-
 
       {/* ── HERO TEXT ── */}
       <div className="relative z-10 max-w-[1450px] mx-auto px-4 md:px-10 pt-[18vh] lg:pt-[22vh]">
@@ -80,7 +81,7 @@ export default function AboutPage() {
           >
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#22c55e]/10 border border-[#22c55e]/30 mb-5 shadow-sm">
               <span className="w-2 h-2 rounded-full bg-[#22c55e] animate-pulse" />
-              <span className="text-xs font-bold tracking-widest text-[#16a34a] dark:text-[#22c55e] uppercase">
+              <span className="text-xs font-bold tracking-widest text-green-800 dark:text-[#22c55e] uppercase">
                 Available for work
               </span>
             </div>
@@ -90,18 +91,12 @@ export default function AboutPage() {
               It&apos;s Me
             </p>
 
-            {/* MR */}
-            <p className="text-[#16a34a] dark:text-[#22c55e] text-2xl md:text-3xl font-black tracking-[0.15em] uppercase drop-shadow-sm dark:drop-shadow-[0_0_15px_rgba(34,197,94,0.5)] mb-1">
-              MR.
-            </p>
-
-            {/* Farman Khan. */}
             <h1 className="text-5xl sm:text-7xl md:text-8xl lg:text-[7rem] font-black tracking-tight text-black dark:text-white leading-[0.9] mb-6">
-              Farman<br />
-              <span className="text-[#16a34a] dark:text-[#22c55e] dark:drop-shadow-[0_0_35px_rgba(34,197,94,0.55)]">Khan.</span>
+              {PERSON_TITLE}<br />
+              <span className="text-green-700 dark:text-[#22c55e] dark:drop-shadow-[0_0_35px_rgba(34,197,94,0.55)]">{GIVEN_NAME}.</span>
             </h1>
 
-            <p className="text-neutral-700 dark:text-neutral-300 text-base md:text-lg font-normal leading-relaxed max-w-md bg-white/40 dark:bg-transparent backdrop-blur-sm dark:backdrop-blur-none p-3 rounded-2xl md:p-0 md:bg-transparent">
+            <p className="text-neutral-800 dark:text-neutral-300 text-base md:text-lg font-normal leading-relaxed max-w-md bg-white/90 dark:bg-transparent backdrop-blur-sm dark:backdrop-blur-none p-3 rounded-2xl md:-ml-4 md:p-4 dark:md:ml-0 dark:md:p-0">
               Full-Stack Developer. Crafting seamless digital products from database to deployment — with a sharp eye for UI/UX along the way.
             </p>
           </motion.div>
@@ -137,7 +132,7 @@ export default function AboutPage() {
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           className="mb-24"
         >
-          <span className="text-[#16a34a] dark:text-[#22c55e] font-bold tracking-[0.25em] text-xs uppercase mb-4 block">The Story</span>
+          <span className="text-green-800 dark:text-[#22c55e] font-bold tracking-[0.25em] text-xs uppercase mb-4 block">The Story</span>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16">
             <div>
               <h2 className="text-3xl md:text-4xl font-black text-black dark:text-white mb-6 leading-tight">
@@ -181,7 +176,7 @@ export default function AboutPage() {
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           className="mb-24"
         >
-          <span className="text-[#16a34a] dark:text-[#22c55e] font-bold tracking-[0.25em] text-xs uppercase mb-4 block">The Arsenal</span>
+          <span className="text-green-800 dark:text-[#22c55e] font-bold tracking-[0.25em] text-xs uppercase mb-4 block">The Arsenal</span>
           <h2 className="text-3xl md:text-4xl font-black text-black dark:text-white mb-10">Tools of the trade</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {skills.map((group, i) => (
@@ -216,7 +211,7 @@ export default function AboutPage() {
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           className="mb-24"
         >
-          <span className="text-[#16a34a] dark:text-[#22c55e] font-bold tracking-[0.25em] text-xs uppercase mb-4 block">What I Build</span>
+          <span className="text-green-800 dark:text-[#22c55e] font-bold tracking-[0.25em] text-xs uppercase mb-4 block">What I Build</span>
           <h2 className="text-3xl md:text-4xl font-black text-black dark:text-white mb-10">Services</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {services.map((s, i) => (

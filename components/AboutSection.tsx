@@ -62,7 +62,7 @@ export function AboutSection() {
       >
         <div className="flex items-center gap-3 mb-3">
           <div className="w-10 h-1.5 bg-[#16a34a] dark:bg-[#22c55e] rounded-full dark:shadow-[0_0_15px_#22c55e] group-hover/title:w-20 transition-all duration-300" />
-          <span className="text-xs md:text-sm font-black text-[#16a34a] dark:text-[#22c55e] tracking-widest uppercase">
+          <span className="text-xs md:text-sm font-black text-green-800 dark:text-[#22c55e] tracking-widest uppercase">
             WEB & SOFTWARE DEVELOPMENT
           </span>
         </div>
@@ -144,13 +144,13 @@ export function AboutSection() {
                 <span className="h-2.5 w-2.5 rounded-full bg-amber-400" />
                 <span className="h-2.5 w-2.5 rounded-full bg-[#22c55e]" />
               </div>
-              <span className="font-mono text-[11px] font-semibold tracking-wide text-neutral-500 dark:text-neutral-400">farman@studio: ~/how-i-work</span>
+              <span className="font-mono text-[11px] font-semibold tracking-wide text-neutral-600 dark:text-neutral-400">farman@studio: ~/how-i-work</span>
               <Terminal className="h-4 w-4 text-[#16a34a] dark:text-[#22c55e]" aria-hidden="true" />
             </div>
 
             <div className="space-y-4 px-5 py-6 font-mono text-xs sm:px-6 sm:py-7 sm:text-sm">
-              <motion.p initial={{ x: -14 }} whileInView={{ x: 0 }} viewport={{ once: true }} transition={{ duration: 0.55 }} className="text-neutral-500 dark:text-neutral-400">
-                <span className="text-[#16a34a] dark:text-[#22c55e]">$</span> workflow --start
+              <motion.p initial={{ x: -14 }} whileInView={{ x: 0 }} viewport={{ once: true }} transition={{ duration: 0.55 }} className="text-neutral-600 dark:text-neutral-400">
+                <span className="text-green-800 dark:text-[#22c55e]">$</span> workflow --start
               </motion.p>
               <motion.div initial={{ x: -14 }} whileInView={{ x: 0 }} viewport={{ once: true }} transition={{ delay: 0.18, duration: 0.55 }} className="border-l-2 border-[#22c55e]/50 pl-4">
                 <p className="font-bold text-black dark:text-white">First, understand the business.</p>
@@ -158,10 +158,10 @@ export function AboutSection() {
                   I work with businesses to understand their goals, then build websites, web apps, and automation around the work they need done.
                 </p>
               </motion.div>
-              <div className="flex flex-wrap gap-x-4 gap-y-2 border-t border-neutral-200 pt-4 text-[10px] font-bold uppercase tracking-wider text-neutral-500 dark:border-white/10 dark:text-neutral-400 sm:text-xs">
-                <span><b className="text-[#16a34a] dark:text-[#22c55e]">01</b> Discover</span>
-                <span><b className="text-[#16a34a] dark:text-[#22c55e]">02</b> Build</span>
-                <span><b className="text-[#16a34a] dark:text-[#22c55e]">03</b> Improve</span>
+              <div className="flex flex-wrap gap-x-4 gap-y-2 border-t border-neutral-200 pt-4 text-[10px] font-bold uppercase tracking-wider text-neutral-600 dark:border-white/10 dark:text-neutral-400 sm:text-xs">
+                <span><b className="text-green-800 dark:text-[#22c55e]">01</b> Discover</span>
+                <span><b className="text-green-800 dark:text-[#22c55e]">02</b> Build</span>
+                <span><b className="text-green-800 dark:text-[#22c55e]">03</b> Improve</span>
               </div>
             </div>
           </motion.div>

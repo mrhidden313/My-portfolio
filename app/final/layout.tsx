@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { SITE_URL } from "@/lib/site";
+import { PERSON_NAME, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: { absolute: "Farman Khan | Full-Stack Developer" },
+  title: { absolute: `${PERSON_NAME} | Full-Stack Developer` },
   alternates: { canonical: SITE_URL },
   robots: { index: false, follow: true },
 };

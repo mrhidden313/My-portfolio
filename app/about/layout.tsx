@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
+import { PERSON_NAME } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata(
-  "About Farman Khan | Full-Stack Developer",
-  "Learn about Farman Khan, a full-stack developer building business websites, web applications, APIs, and workflow automation.",
+  `About ${PERSON_NAME} | Full-Stack Developer`,
+  `Learn about ${PERSON_NAME}, a full-stack developer building business websites, web applications, APIs, and workflow automation.`,
   "/about",
 );
 
